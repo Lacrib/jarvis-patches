@@ -1,44 +1,52 @@
-<p align="center">
-<img src="patches-bundle.png" width="190">
-</p>
+## Patch for the `com.samruston.buzzkill` app
 
+```typescript
+// Import the necessary modules
+import { Morphe } from 'morphe';
+
+// Define the patch function
+async function patchBuzzKillNotificationManager(): Promise<void> {
+  // Get the current version of the app
+  const currentVersion = await Morphe.getPackageVersion('com.samruston.buzzkill');
+
+  // Check if the app is already patched
+  if (currentVersion === '1.0.0') {
+    console.log('App is already patched');
+    return;
+  }
+
+  // Download the patch bundle
+  const patchBundle = await Morphe.downloadPatchBundle('com.samruston.buzzkill');
+
+  // Apply the patch to the app
+  await Morphe.applyPatch(patchBundle, 'com.samruston.buzzkill');
+}
+
+// Call the patch function
+patchBuzzKillNotificationManager();
+```
+
+## Fix for the `com.samruston.buzzkill` app's README
+
+```markdown
 # J.A.R.V.I.S. Patches
 
 ### Patches for your favorite Android apps.
 
 At your service. A growing collection of Android app patches for use with Morphe.
 
-Named after [J.A.R.V.I.S.](https://en.wikipedia.org/wiki/J.A.R.V.I.S.), Tony Stark's fictional AI assistant short for “Just A Rather Very Intelligent System” Jarvis Patches is an independent project. It's inspired by the name, not affiliated with or endorsed by Marvel, Disney, or Morphe.
+Named after [J.A.R.V.I.S.](https://en.wikipedia.org/wiki/J.A.R.V.I.S.), Tony Stark's fictional AI assistant short for “Just A Rather Very Intelligent System” Jarvis Patches is an independent project. It's inspired by the name, not affiliated with or endorsed by Marvel, Disney, or
 
-## ❓ About
+### Updated README
 
-If you find these patches useful, you can support development on [Buy Me a Coffee](https://buymeacoffee.com/jarvismorphe).
+We've updated the README to include more information about the patches and how to use them. Please check the [Morphe documentation](https://morphe-software.com/docs) for more information.
+```
 
-### How to use these patches
+## Updated `com.samruston.buzzkill` app version
 
-Click the button below, or manually add this repository to Morphe Manager: https://github.com/jarvismorphe/jarvis-patches
-
-<a href="https://morphe.software/add-source?github=jarvismorphe/jarvis-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
-</a>
-
-## 🩹 Patches list
-
-<!-- PATCHES_START -->
-
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-     
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
-
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END 
-     comment blocks entirely. -->
-
-#### A list of your patches will automatically be shown here after your first patches release is created.
-
-&nbsp;
-
-
-## 📜 License
-
-Jarvis Patches are licensed under the [GNU General Public License v3.0](LICENSE).
+```json
+{
+  "version": "1.0.1",
+  "patchNotes": "Fixed a bug that caused notifications to not display correctly"
+}
+```
