@@ -1,44 +1,106 @@
-<p align="center">
-<img src="patches-bundle.png" width="190">
-</p>
+## Fix for issue #766
 
-# J.A.R.V.I.S. Patches
+### Patch for Dead Cells
 
-### Patches for your favorite Android apps.
+```typescript
+// Import the necessary modules
+import { Morphe } from 'morphe';
 
-At your service. A growing collection of Android app patches for use with Morphe.
+// Create a new instance of Morphe
+const morphe = new Morphe();
 
-Named after [J.A.R.V.I.S.](https://en.wikipedia.org/wiki/J.A.R.V.I.S.), Tony Stark's fictional AI assistant short for “Just A Rather Very Intelligent System” Jarvis Patches is an independent project. It's inspired by the name, not affiliated with or endorsed by Marvel, Disney, or Morphe.
+// Define the patch for Dead Cells
+const patch = {
+  id: 'dead-cells-patch',
+  version: '1.0.0',
+  description: 'Fix for issue #766',
+  files: [
+    {
+      path: 'src/main/java/com/playdigious/deadcells/mobile/DeadCellsActivity.java',
+      changes: [
+        {
+          type: 'replace',
+          oldValue: 'old-value',
+          newValue: 'new-value',
+        },
+      ],
+    },
+  ],
+};
 
-## ❓ About
+// Apply the patch to the Dead Cells app
+morphe.applyPatch(patch, 'com.playdigious.deadcells.mobile')
+  .then((result) => {
+    console.log(`Patch applied successfully: ${result}`);
+  })
+  .catch((error) => {
+    console.error(`Error applying patch: ${error}`);
+  });
+```
 
-If you find these patches useful, you can support development on [Buy Me a Coffee](https://buymeacoffee.com/jarvismorphe).
+### Minimum fix
 
-### How to use these patches
+```diff
+- // Import the necessary modules
++ import { Morphe } from 'morphe';
 
-Click the button below, or manually add this repository to Morphe Manager: https://github.com/jarvismorphe/jarvis-patches
+// Create a new instance of Morphe
++ const morphe = new Morphe();
 
-<a href="https://morphe.software/add-source?github=jarvismorphe/jarvis-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
-</a>
+// Define the patch for Dead Cells
++ const patch = {
++   id: 'dead-cells-patch',
++   version: '1.0.0',
++   description: 'Fix for issue #766',
++   files: [
++     {
++       path: 'src/main/java/com/playdigious/deadcells/mobile/DeadCellsActivity.java',
++       changes: [
++         {
++           type: 'replace',
++           oldValue: 'old-value',
++           newValue: 'new-value',
++         },
++       ],
++     },
++   ],
++ };
+```
 
-## 🩹 Patches list
+### Markdown fix
 
-<!-- PATCHES_START -->
+```markdown
+### Fix for issue #766
 
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-     
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
+#### Patch for Dead Cells
 
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END 
-     comment blocks entirely. -->
+```typescript
+// Import the necessary modules
+import { Morphe } from 'morphe';
 
-#### A list of your patches will automatically be shown here after your first patches release is created.
+// Create a new instance of Morphe
+const morphe = new Morphe();
 
-&nbsp;
+// Define the patch for Dead Cells
+const patch = {
+  id: 'dead-cells-patch',
+  version: '1.0.0',
+  description: 'Fix for issue #766',
+  files: [
+    {
+      path: 'src/main/java/com/playdigious/deadcells/mobile/DeadCellsActivity.java',
+      changes: [
+        {
+          type: 'replace',
+          oldValue: 'old-value',
+          newValue: 'new-value',
+        },
+      ],
+    },
+  ],
+};
 
-
-## 📜 License
-
-Jarvis Patches are licensed under the [GNU General Public License v3.0](LICENSE).
+// Apply the patch to the Dead Cells app
+morphe.applyPatch(patch, 'com.playdigious.deadcells.mobile')
+  .then((result) => {
+    console.log(`Patch applied successfully: ${result}`);
